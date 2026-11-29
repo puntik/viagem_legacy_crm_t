@@ -41,7 +41,7 @@ function remote_ping($url)
   return array('ok' => true, 'msg' => trim($body));
 }
 
-function upload_report($url, $file)
+function upload_report($url, $file): bool
 {
   $ch = curl_init($url);
   curl_setopt($ch, CURLOPT_POST, true);
@@ -59,7 +59,7 @@ function upload_report($url, $file)
 
 $time_start = microtime(true);
 $run_date = date('Y-m-d');
-$hostname = trim(`hostname`);
+$hostname = shell_exec('hostname');
 
 cron_log('Start, server ' . $hostname);
 
@@ -74,14 +74,14 @@ while ($r = $res->fetch_assoc())
 {
   switch ($r['type'])
   {
-    case 'F';
-      $stats['owners_f'] = (int)$r['cnt'];
-      break;
-    case 'P';
-      $stats['owners_p'] = (int)$r['cnt'];
-      break;
-    default;
-      $stats['owners_other'] += (int)$r['cnt'];
+      case 'F':
+          $stats['owners_f'] = (int)$r['cnt'];
+          break;
+      case 'P':
+          $stats['owners_p'] = (int)$r['cnt'];
+          break;
+      default:
+          $stats['owners_other'] += (int)$r['cnt'];
   }
 }
 
@@ -155,7 +155,7 @@ $ping = remote_ping(REPORT_PING_URL . '?date=' . $run_date . '&host=' . urlencod
 if ($ping['ok']) cron_log('Reportovací služba: OK (' . $ping['msg'] . ')');
 else cron_log('Reportovací služba nedostupná: ' . $ping['msg']);
 
-$uploaded = (boolean)upload_report(REPORT_UPLOAD_URL, $report_file);
+$uploaded = upload_report(REPORT_UPLOAD_URL, $report_file);
 if ($uploaded) cron_log('Report odeslán.');
 else cron_log('Report se nepodařilo odeslat, zůstává jen lokálně.');
 
