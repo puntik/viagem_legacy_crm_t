@@ -23,7 +23,7 @@ function owners_build_section(Section $section = null, $for_export = false)
   }
 
   $search = get_param('search');
-  $ico = match('/^\s*(\d{8})\s*$/', $search, 1);
+  $ico = do_match('/^\s*(\d{8})\s*$/', $search, 1);
   if ($ico !== false)
   {
     $section->addSQLWhereString("o.ico = '" . $ico . "'");

@@ -48,7 +48,7 @@ function url($params = array(), $keep_current = false)
   return 'index.php?' . h(http_build_query($query));
 }
 
-function match($pattern, $subject, $group = 0)
+function do_match($pattern, $subject, $group = 0)
 {
   if (!preg_match($pattern, $subject, $m)) return false;
   return isset($m[$group]) ? $m[$group] : false;
@@ -66,7 +66,7 @@ function mb_lcFirst($s)
 
 function is_ico($s)
 {
-  return match('/^\d{8}$/', trim($s)) !== false;
+  return do_match('/^\d{8}$/', trim($s)) !== false;
 }
 
 function format_date($date, $empty = '–')
