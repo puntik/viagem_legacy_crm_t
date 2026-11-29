@@ -27,7 +27,7 @@ function owners_build_section(?Section $section = null, $for_export = false)
   }
   $section->setSearch(array('o.last_name', 'o.first_name'), $search);
 
-  $section->setSortBy("concat(o.last_name, ' ', o.first_name)", 'asc');
+  $section->setSortBy('o.last_name, o.first_name, o.id', 'asc');
 
   return $section;
 }
