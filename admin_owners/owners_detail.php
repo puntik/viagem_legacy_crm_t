@@ -47,7 +47,7 @@ if (count($owner) == 0)
   return;
 }
 
-$owner_name = $owner['type'] == 'P' ? $owner['last_name'] : $owner['first_name'] ? owner_name($owner) : $owner['last_name'];
+$owner_name = $owner['type'] == 'P' ? $owner['last_name'] : ($owner['first_name'] ? owner_name($owner) : $owner['last_name']);
 $page_title = $owner_name;
 
 $parcels = owner_parcels($id);
