@@ -93,14 +93,14 @@ function owner_type_label($type, $lower = false)
 {
   switch ($type)
   {
-    case 'F';
-      $label = 'Fyzická osoba';
+      case 'F':
+        $label = 'Fyzická osoba';
       break;
-    case 'P';
-      $label = 'Právnická osoba';
+      case 'P':
+        $label = 'Právnická osoba';
       break;
-    default;
-      $label = 'Neurčeno';
+      default:
+        $label = 'Neurčeno';
   }
 
   if ($lower) $label = mb_lcFirst($label);

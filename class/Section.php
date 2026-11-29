@@ -54,7 +54,7 @@ class Section
     $col['width'] = $width;
     $col['sort'] = $sort;
     $col['type'] = $type;
-    $col['sortable'] = (boolean)$sortable;
+    $col['sortable'] = (bool)$sortable;
 
     $this->cols[$sort] = $col;
   }

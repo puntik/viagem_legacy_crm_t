@@ -1,6 +1,6 @@
 <?php
 
-function owners_build_section(Section $section = null, $for_export = false)
+function owners_build_section(?Section $section = null, $for_export = false)
 {
   if (!$section) $section = new Section('owners');
 
