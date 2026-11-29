@@ -21,6 +21,7 @@ class Section
     $this->limit = LIST_LIMIT;
     $this->select_items = array();
     $this->row_function = null;
+    $this->batch_function = null;
     $this->detail_url = '';
     $this->export_url = '';
     $this->search_value = '';
@@ -43,6 +44,7 @@ class Section
   function addJoin($sql) { $this->sql_join[] = $sql; }
   function addSQLWhereString($sql) { $this->sql_where[] = $sql; }
   function setRowShowFunction($fn) { $this->row_function = $fn; }
+  function setBatchFunction($fn) { $this->batch_function = $fn; }
 
   /*
   *   SLOUPCE
@@ -187,14 +189,18 @@ class Section
     if (!$res) return false;
 
     $rows = array();
-    while ($r = $res->fetch_assoc())
+    while ($r = $res->fetch_assoc()) $rows[] = $r;
+
+    if ($this->batch_function && count($rows))
     {
-      if ($this->row_function)
-      {
-        $fn = $this->row_function;
-        $r = $fn($r, $this);
-      }
-      $rows[] = $r;
+      $fn = $this->batch_function;
+      $rows = $fn($rows, $this);
+    }
+
+    if ($this->row_function)
+    {
+      $fn = $this->row_function;
+      foreach ($rows as $i => $r) $rows[$i] = $fn($r, $this);
     }
 
     return $rows;
