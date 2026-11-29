@@ -8,7 +8,7 @@ $section->setLimit(EXPORT_LIMIT);
 $rows = $section->getRows(false);
 if (!$rows) $rows = array();
 
-$filename = 'vlastnici_' . strftime('%Y%m%d_%H%M') . '.csv';
+$filename = 'vlastnici_' . date('Ymd_Hi') . '.csv';
 
 while (ob_get_level()) ob_end_clean();
 
@@ -19,7 +19,7 @@ header('Cache-Control: no-cache');
 $out = fopen('php://output', 'w');
 
 fwrite($out, "\xEF\xBB\xBF");
-fputcsv($out, array('Export vlastníků', strftime('%d.%m.%Y %H:%M'), $_SESSION['user']), ';');
+fputcsv($out, array('Export vlastníků', date('d.m.Y H:i'), $_SESSION['user']), ';');
 
 $head = array('ID', 'Typ', 'Titul', 'Jméno', 'Příjmení / název', 'Datum narození', 'IČO', 'Ulice', 'PSČ', 'Město',
   'Obec (KN)', 'Telefon', 'E-mail', 'Termín oslovení', 'Založeno');
