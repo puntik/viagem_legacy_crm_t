@@ -8,8 +8,6 @@ function db_escape($val)
     return $val;
   }
 
-  if (get_magic_quotes_gpc()) $val = stripslashes($val);
-
   return addslashes($val);
 }
 
