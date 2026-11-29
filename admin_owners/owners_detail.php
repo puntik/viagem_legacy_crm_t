@@ -1,6 +1,6 @@
 <?php
 
-$id = (integer)get_param('id');
+$id = (int)get_param('id');
 
 if (isset($_GET['delete_note']))
 {

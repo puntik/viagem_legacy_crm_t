@@ -54,16 +54,6 @@ function do_match($pattern, $subject, $group = 0)
   return isset($m[$group]) ? $m[$group] : false;
 }
 
-function mb_ucFirst($s)
-{
-  return mb_strtoupper(mb_substr($s, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($s, 1, null, 'UTF-8');
-}
-
-function mb_lcFirst($s)
-{
-  return mb_strtolower(mb_substr($s, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($s, 1, null, 'UTF-8');
-}
-
 function is_ico($s)
 {
   return do_match('/^\d{8}$/', trim($s)) !== false;
